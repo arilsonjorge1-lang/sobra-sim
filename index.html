@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
@@ -804,21 +804,21 @@
             </div>
 
             <div id="authActiveUserBox" class="hidden bg-mint-light border border-mint/30 rounded-xl p-3.5 space-y-2">
-                <p class="text-xs font-bold text-mint-dark">Sessão iniciada como:</p>
+                <p class="text-xs font-bold text-mint-dark"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sincronização automática ativa:</p>
                 <p id="authActiveUserEmail" class="text-sm font-extrabold text-graphite break-all"></p>
                 <p class="text-[11px] text-slatex leading-relaxed">
-                    Os seus dados estão guardados neste dispositivo. Para os levar para outro aparelho (telemóvel ↔ computador), use <strong>Exportar / Restaurar Backup</strong> no separador <strong>Personalizar</strong>.
+                    Os seus dados são sincronizados automaticamente em tempo real na nuvem. Basta entrar com o mesmo email e palavra-passe no telemóvel ou no computador.
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
-                    <button type="button" onclick="exportBackupJSON()" class="bg-ocean hover:bg-ocean-dark text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors">
-                        <i class="fa-solid fa-download mr-1"></i> Exportar Dados
-                    </button>
-                    <button type="button" onclick="closeAuthModal(); switchTab('personalizar');" class="bg-white hover:bg-sand/60 text-ocean border border-ocean/25 text-xs font-bold px-3 py-1.5 rounded-xl transition-colors">
-                        <i class="fa-solid fa-upload mr-1"></i> Restaurar noutro aparelho
-                    </button>
                     <button type="button" onclick="signOutAccount()" class="bg-white hover:bg-coral-light text-coral-dark border border-coral/30 text-xs font-bold px-3.5 py-1.5 rounded-xl transition-colors">
                         Terminar Sessão
                     </button>
+                </div>
+            </div>
+
+            <div id="authFormContainer" class="space-y-3">
+                <div class="bg-mint-light border border-mint/30 rounded-xl px-3 py-2 text-[11px] text-graphite leading-relaxed">
+                    <strong class="text-mint-dark"><i class="fa-solid fa-cloud mr-1"></i>Sincronização automática na nuvem:</strong> Entre com a mesma conta (email e palavra-passe) no telemóvel e no computador para ver todos os seus dados atualizados em tempo real, sem precisar de exportar backups.
                 </div>
             </div>
 
