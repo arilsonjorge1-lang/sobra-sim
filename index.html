@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobra Sim — Gestão Financeira & Regra 50-30-20</title>
+    <!-- Favicon: Moeda estilizada Sobra Sim -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F5A623'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23FFFBF0' stroke='%23D48A0D' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial, sans-serif' font-size='26' font-weight='800' fill='%231F4E79'%3E%24%3C/text%3E%3Ccircle cx='49' cy='15' r='10' fill='%232E9E6B' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3Cpath d='M45 16l3 3 5-6' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -22,28 +24,29 @@
                     colors: {
                         cream: '#F7F5EF',
                         surface: '#FFFFFF',
+                        ice: '#FAF8F3',
                         sand: '#E6E1D6',
                         graphite: '#1E2A33',
                         slatex: '#52606D',
                         ocean: {
                             DEFAULT: '#1F4E79',
-                            dark: '#173B5C',
-                            light: '#EBF2F7',
+                            dark: '#163A5B',
+                            light: '#EBF2F8',
                         },
                         sun: {
                             DEFAULT: '#F5A623',
-                            dark: '#D48A0D',
+                            dark: '#C9820B',
                             light: '#FEF6E7',
                         },
                         mint: {
                             DEFAULT: '#2E9E6B',
-                            dark: '#237E54',
+                            dark: '#227A52',
                             light: '#E9F6F0',
                         },
                         coral: {
                             DEFAULT: '#E4572E',
-                            dark: '#C4431D',
-                            light: '#FCEEE9',
+                            dark: '#C1411D',
+                            light: '#FDEEE9',
                         }
                     }
                 }
@@ -58,17 +61,17 @@
         }
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #F7F5EF; }
-        ::-webkit-scrollbar-thumb { background: #CFC8B8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #D6CFC0; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #1F4E79; }
         .glass-card {
             background: #FFFFFF;
             border: 1px solid #E6E1D6;
-            box-shadow: 0 2px 8px rgba(30, 42, 51, 0.04);
+            box-shadow: 0 4px 16px rgba(30, 42, 51, 0.04);
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .glass-card:hover {
             border-color: #D6CFC0;
-            box-shadow: 0 4px 14px rgba(30, 42, 51, 0.06);
+            box-shadow: 0 6px 22px rgba(30, 42, 51, 0.07);
         }
         .progress-bar-fill { transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
         @keyframes slideIn {
@@ -85,7 +88,7 @@
             background: #2E9E6B;
             cursor: pointer;
             border: 2px solid #FFFFFF;
-            box-shadow: 0 1px 4px rgba(30, 42, 51, 0.25);
+            box-shadow: 0 2px 6px rgba(30, 42, 51, 0.2);
         }
         input[type="range"].range-ocean::-webkit-slider-thumb { background: #1F4E79; }
         input[type="range"].range-sun::-webkit-slider-thumb { background: #F5A623; }
@@ -95,17 +98,19 @@
 <body class="min-h-screen flex flex-col bg-cream text-graphite">
 
     <!-- Top Navigation Bar -->
-    <header class="bg-surface border-b border-sand sticky top-0 z-40 shadow-sm">
+    <header class="bg-surface/90 backdrop-blur-md border-b border-sand sticky top-0 z-40 shadow-[0_2px_12px_rgba(44,62,80,0.03)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
                 <!-- Brand & Greeting -->
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-mint-light border border-mint/30 flex items-center justify-center shadow-sm shrink-0">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path d="M4 17L9 12L13 15L19 7" stroke="#2E9E6B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M15 7H19V11" stroke="#1F4E79" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <circle cx="19" cy="7" r="1.75" fill="#1F4E79"/>
+                        <div class="w-10 h-10 rounded-xl bg-surface border border-sand flex items-center justify-center shadow-sm shrink-0">
+                            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="17" cy="18" r="13" fill="#F5A623"/>
+                                <circle cx="17" cy="18" r="9.5" stroke="#1F4E79" stroke-width="1.5" stroke-opacity="0.35"/>
+                                <path d="M17 11V25M20.2 14.2C20.2 12.8 18.8 12.2 17 12.2C15.2 12.2 13.8 12.9 13.8 14.4C13.8 15.8 15.1 16.4 17 16.8C18.9 17.2 20.4 17.9 20.4 19.6C20.4 21.2 18.9 22 17 22C15.1 22 13.6 21.3 13.6 19.7" stroke="#1F4E79" stroke-width="2.1" stroke-linecap="round"/>
+                                <circle cx="27" cy="26" r="6.5" fill="#2E9E6B" stroke="#FFFFFF" stroke-width="2"/>
+                                <path d="M24.2 26L26.1 27.9L29.8 24.2" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </div>
                         <div>
@@ -115,8 +120,10 @@
                     </div>
 
                     <!-- Mobile Month Selector -->
-                    <div class="lg:hidden">
+                    <div class="lg:hidden flex items-center gap-1">
+                        <button onclick="shiftMonth(-1)" title="Mês anterior" class="w-8 h-8 rounded-lg bg-cream border border-sand text-ocean flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
                         <input type="month" id="monthSelectorMobile" class="bg-cream border border-sand text-graphite text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-ocean">
+                        <button onclick="shiftMonth(1)" title="Mês seguinte" class="w-8 h-8 rounded-lg bg-cream border border-sand text-ocean flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
                     </div>
                 </div>
 
@@ -129,6 +136,14 @@
                     <button onclick="switchTab('lancamentos')" id="tab-lancamentos" class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slatex hover:text-graphite hover:bg-surface whitespace-nowrap">
                         <i class="fa-solid fa-receipt"></i>
                         <span>Lançamentos</span>
+                    </button>
+                    <button onclick="switchTab('orcamento')" id="tab-orcamento" class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slatex hover:text-graphite hover:bg-surface whitespace-nowrap">
+                        <i class="fa-solid fa-scale-unbalanced"></i>
+                        <span>Orçamento Real</span>
+                    </button>
+                    <button onclick="switchTab('comparacao')" id="tab-comparacao" class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slatex hover:text-graphite hover:bg-surface whitespace-nowrap">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Comparação</span>
                     </button>
                     <button onclick="switchTab('metas')" id="tab-metas" class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slatex hover:text-graphite hover:bg-surface whitespace-nowrap">
                         <i class="fa-solid fa-piggy-bank"></i>
@@ -145,8 +160,10 @@
                 </nav>
 
                 <!-- Desktop Month Selector -->
-                <div class="hidden lg:flex items-center gap-2">
+                <div class="hidden lg:flex items-center gap-1.5">
+                    <button onclick="shiftMonth(-1)" title="Mês anterior" class="w-9 h-9 rounded-lg bg-cream border border-sand text-ocean hover:bg-ocean hover:text-white transition-colors flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
                     <input type="month" id="monthSelector" class="bg-cream border border-sand text-graphite text-sm font-medium rounded-lg px-3 py-1.5 focus:outline-none focus:border-ocean cursor-pointer">
+                    <button onclick="shiftMonth(1)" title="Mês seguinte" class="w-9 h-9 rounded-lg bg-cream border border-sand text-ocean hover:bg-ocean hover:text-white transition-colors flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
                 </div>
             </div>
         </div>
@@ -159,14 +176,14 @@
         <section id="view-painel" class="space-y-6">
 
             <!-- Dica do Dia (Featured Card) -->
-            <div class="glass-card rounded-2xl p-5 border-l-4 border-l-sun bg-gradient-to-r from-surface to-sun-light/60">
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-l-mint bg-gradient-to-r from-surface to-sun-light/80">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="space-y-1.5 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sun-light text-sun-dark border border-sun/40">
-                                <i class="fa-solid fa-sun text-sun"></i> Dica do Dia
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-mint-light text-mint border border-mint/40">
+                                <i class="fa-solid fa-bolt text-mint"></i> Dica do Dia
                             </span>
-                            <span id="dailyTipCategory" class="px-2 py-0.5 rounded-full text-xs font-medium bg-surface text-slatex border border-sand">Poupança</span>
+                            <span id="dailyTipCategory" class="px-2 py-0.5 rounded-full text-xs font-medium bg-cream text-slatex border border-sand">Poupança</span>
                             <span id="dailyTipDate" class="text-xs text-slatex"></span>
                         </div>
                         <h3 id="dailyTipTitle" class="text-base font-bold text-graphite"></h3>
@@ -174,11 +191,11 @@
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <button onclick="toggleFavoriteTip(currentDailyTipId)" id="dailyTipFavBtn" title="Guardar nos favoritos"
-                            class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-sand bg-surface text-slatex hover:text-sun-dark hover:border-sun transition-all flex items-center gap-1.5">
+                            class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-sand bg-cream text-slatex hover:text-mint hover:border-mint transition-all flex items-center gap-1.5">
                             <i class="fa-regular fa-star"></i>
                             <span>Favorito</span>
                         </button>
-                        <button onclick="nextDailyTip()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-mint hover:bg-mint-dark text-white transition-all flex items-center gap-1.5 shadow-sm">
+                        <button onclick="nextDailyTip()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-mint hover:bg-mint-dark text-cream transition-all flex items-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-shuffle"></i>
                             <span>Próxima dica</span>
                         </button>
@@ -198,10 +215,10 @@
                 <div class="flex items-center gap-2 w-full sm:w-auto">
                     <div class="relative flex-1 sm:w-56">
                         <span id="incomeCurrencyPrefix" class="absolute left-3 top-1/2 -translate-y-1/2 text-slatex text-xs font-bold">ECV</span>
-                        <input type="number" id="incomeInput" min="0" step="1000" value="100000"
+                        <input type="number" id="incomeInput" min="0" step="any" value="100000"
                             class="w-full bg-cream border border-sand rounded-xl pl-12 pr-4 py-2.5 text-graphite font-bold text-right focus:outline-none focus:border-ocean focus:ring-1 focus:ring-ocean transition-all">
                     </div>
-                    <button onclick="saveIncome()" class="bg-mint hover:bg-mint-dark text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors flex items-center gap-2 whitespace-nowrap shadow-sm">
+                    <button onclick="saveIncome()" class="bg-mint hover:bg-mint-dark text-cream font-bold px-4 py-2.5 rounded-xl text-sm transition-colors flex items-center gap-2 whitespace-nowrap shadow-sm">
                         <i class="fa-solid fa-check"></i>
                         <span>Aplicar</span>
                     </button>
@@ -387,7 +404,7 @@
 
                     <div>
                         <label id="txAmountLabel" class="block text-xs font-semibold text-graphite mb-1.5">Valor (ECV)</label>
-                        <input type="number" id="txAmount" required min="1" step="50" placeholder="Ex: 15000"
+                        <input type="number" id="txAmount" required min="0.01" step="any" placeholder="Ex: 15000"
                             class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm text-graphite placeholder-slatex/60 focus:outline-none focus:border-ocean">
                     </div>
 
@@ -395,8 +412,9 @@
                         <label class="block text-xs font-semibold text-graphite mb-1.5">Grupo</label>
                         <select id="txCategory" onchange="updateSubcategories()" required
                             class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm text-graphite focus:outline-none focus:border-ocean">
-                            <option value="necessidades">Necessidades</option>
-                            <option value="desejos">Desejos</option>
+                            <option value="receita">Renda / Receita Real</option>
+                            <option value="necessidades" selected>Necessidades (Despesa)</option>
+                            <option value="desejos">Desejos (Despesa)</option>
                             <option value="poupanca">Poupança / Reserva</option>
                         </select>
                     </div>
@@ -415,7 +433,7 @@
                     </div>
 
                     <div class="sm:col-span-2 lg:col-span-6 flex justify-end pt-1">
-                        <button type="submit" id="submitTxBtn" class="w-full sm:w-auto bg-mint hover:bg-mint-dark text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <button type="submit" id="submitTxBtn" class="w-full sm:w-auto bg-mint hover:bg-mint-dark text-cream font-bold px-6 py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
                             <i class="fa-solid fa-floppy-disk"></i>
                             <span>Registar Lançamento</span>
                         </button>
@@ -443,6 +461,7 @@
                         <select id="filterCategory" onchange="renderTransactions()"
                             class="bg-cream border border-sand rounded-xl px-3 py-2 text-xs text-graphite focus:outline-none focus:border-ocean">
                             <option value="all">Todos os grupos</option>
+                            <option value="receita">Rendas / Receitas</option>
                             <option value="necessidades">Necessidades</option>
                             <option value="desejos">Desejos</option>
                             <option value="poupanca">Poupança</option>
@@ -473,6 +492,156 @@
             </div>
         </section>
 
+        <!-- ==================== VIEW 2B: ORÇAMENTO REAL (ORÇADO VS. REAL) ==================== -->
+        <section id="view-orcamento" class="hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-graphite flex items-center gap-2">
+                            <i class="fa-solid fa-scale-unbalanced text-ocean"></i>
+                            Orçamento Mensal Real (Orçado vs. Real)
+                        </h2>
+                        <p id="budgetMonthSubtitle" class="text-xs text-slatex mt-0.5">Compare o que planeou gastar/receber com os valores reais deste mês.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="copyPrevMonthBudget()" class="bg-cream hover:bg-sand/60 border border-sand text-graphite font-semibold px-3.5 py-2 rounded-xl text-xs transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-copy text-ocean"></i>
+                            <span>Copiar mês anterior</span>
+                        </button>
+                        <button onclick="fillBudgetByRule()" class="bg-mint hover:bg-mint-dark text-white font-semibold px-3.5 py-2 rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Preencher pela regra 50-30-20</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary KPIs -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+                    <div class="bg-cream rounded-xl p-4 border border-sand">
+                        <p class="text-xs text-slatex font-semibold uppercase">Total Orçado (Despesas)</p>
+                        <p id="budTotalPlanned" class="text-xl font-bold text-ocean mt-1">0 ECV</p>
+                    </div>
+                    <div class="bg-cream rounded-xl p-4 border border-sand">
+                        <p class="text-xs text-slatex font-semibold uppercase">Total Real (Despesas)</p>
+                        <p id="budTotalActual" class="text-xl font-bold text-graphite mt-1">0 ECV</p>
+                    </div>
+                    <div class="bg-cream rounded-xl p-4 border border-sand">
+                        <p class="text-xs text-slatex font-semibold uppercase">Desvio (Orçado - Real)</p>
+                        <p id="budTotalDiff" class="text-xl font-bold text-mint mt-1">0 ECV</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <div id="budgetGroupsContainer" class="space-y-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2C: COMPARAÇÃO (MESES & ANOS) ==================== -->
+        <section id="view-comparacao" class="hidden space-y-6">
+            <!-- Comparação entre dois meses -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-graphite flex items-center gap-2">
+                            <i class="fa-solid fa-code-compare text-ocean"></i>
+                            Comparação entre Dois Meses
+                        </h2>
+                        <p class="text-xs text-slatex mt-0.5">Analise a evolução entre dois períodos lado a lado.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-semibold text-slatex">Mês A:</span>
+                            <input type="month" id="compareMonthA" onchange="renderComparisons()" class="bg-cream border border-sand text-graphite text-xs font-medium rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-ocean">
+                        </div>
+                        <span class="text-xs text-slatex font-bold">vs</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-semibold text-slatex">Mês B:</span>
+                            <input type="month" id="compareMonthB" onchange="renderComparisons()" class="bg-cream border border-sand text-graphite text-xs font-medium rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-ocean">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="compareMonthKpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                <div class="relative h-72 w-full">
+                    <canvas id="compareMonthsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Evolução Mensal do Ano -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-graphite flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-mint"></i>
+                            Evolução Mensal do Ano
+                        </h2>
+                        <p class="text-xs text-slatex mt-0.5">Receitas Reais vs. Despesas Reais vs. Poupança Real (Janeiro a Dezembro).</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-slatex">Ano:</span>
+                        <select id="evolutionYearSelect" onchange="renderComparisons()" class="bg-cream border border-sand text-graphite text-sm font-semibold rounded-lg px-3 py-1.5 focus:outline-none focus:border-ocean"></select>
+                    </div>
+                </div>
+
+                <div class="relative h-72 w-full">
+                    <canvas id="yearEvolutionChart"></canvas>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-sand">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="bg-cream text-slatex uppercase border-b border-sand">
+                            <tr>
+                                <th class="py-2.5 px-3 font-semibold">Mês</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">Receitas Reais</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">Despesas Reais</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">Poupança Real</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">Saldo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="yearEvolutionTableBody" class="divide-y divide-sand bg-surface"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Comparação entre Anos -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-graphite flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-days text-sun-dark"></i>
+                            Comparação entre Anos
+                        </h2>
+                        <p class="text-xs text-slatex mt-0.5">Totais anuais acumulados de Receitas, Despesas, Poupança e Saldo.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="compareYearA" onchange="renderComparisons()" class="bg-cream border border-sand text-graphite text-xs font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-ocean"></select>
+                        <span class="text-xs text-slatex font-bold">vs</span>
+                        <select id="compareYearB" onchange="renderComparisons()" class="bg-cream border border-sand text-graphite text-xs font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-ocean"></select>
+                    </div>
+                </div>
+
+                <div class="relative h-64 w-full">
+                    <canvas id="compareYearsChart"></canvas>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-sand">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="bg-cream text-slatex uppercase border-b border-sand">
+                            <tr>
+                                <th class="py-2.5 px-3 font-semibold">Indicador Anual</th>
+                                <th id="thYearA" class="py-2.5 px-3 font-semibold text-right">Ano A</th>
+                                <th id="thYearB" class="py-2.5 px-3 font-semibold text-right">Ano B</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">Diferença</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compareYearsTableBody" class="divide-y divide-sand bg-surface"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
         <!-- ==================== VIEW 3: RESERVA & METAS ==================== -->
         <section id="view-metas" class="hidden space-y-6">
             <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-mint">
@@ -492,7 +661,7 @@
                             <label class="block text-xs font-semibold text-graphite mb-2">Quantos meses de despesas essenciais quer cobrir?</label>
                             <div class="grid grid-cols-3 gap-2">
                                 <button onclick="setEmergencyMonths(3)" id="emBtn-3" class="em-month-btn py-2.5 rounded-xl text-sm font-semibold border transition-all bg-cream border-sand text-graphite hover:border-ocean">3 Meses</button>
-                                <button onclick="setEmergencyMonths(6)" id="emBtn-6" class="em-month-btn py-2.5 rounded-xl text-sm font-semibold border transition-all bg-mint border-mint text-white">6 Meses</button>
+                                <button onclick="setEmergencyMonths(6)" id="emBtn-6" class="em-month-btn py-2.5 rounded-xl text-sm font-semibold border transition-all bg-mint border-mint text-cream">6 Meses</button>
                                 <button onclick="setEmergencyMonths(12)" id="emBtn-12" class="em-month-btn py-2.5 rounded-xl text-sm font-semibold border transition-all bg-cream border-sand text-graphite hover:border-ocean">12 Meses</button>
                             </div>
                         </div>
@@ -500,7 +669,7 @@
                         <div class="pt-1">
                             <label id="emSavedLabel" class="block text-xs font-semibold text-graphite mb-1.5">Valor já guardado para emergência</label>
                             <div class="flex gap-2">
-                                <input type="number" id="emCurrentSaved" min="0" step="1000" oninput="updateEmergencyCalculator()"
+                                <input type="number" id="emCurrentSaved" min="0" step="any" oninput="updateEmergencyCalculator()"
                                     class="flex-1 bg-cream border border-sand rounded-xl px-3.5 py-2 text-sm text-graphite focus:outline-none focus:border-mint">
                                 <button onclick="saveEmergencyState()" class="bg-ocean hover:bg-ocean-dark text-white text-xs font-semibold px-4 py-2 rounded-xl transition-colors">Guardar</button>
                             </div>
@@ -549,7 +718,7 @@
                         </h2>
                         <p class="text-xs text-slatex">Crie metas específicas e registe reforços sempre que poupar</p>
                     </div>
-                    <button onclick="openGoalModal()" class="bg-mint hover:bg-mint-dark text-white font-bold px-4 py-2 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                    <button onclick="openGoalModal()" class="bg-mint hover:bg-mint-dark text-cream font-bold px-4 py-2 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
                         <i class="fa-solid fa-plus"></i>
                         <span>Nova Meta</span>
                     </button>
@@ -575,13 +744,13 @@
 
                     <!-- Filter Chips -->
                     <div class="flex flex-wrap gap-2 mb-5">
-                        <button onclick="setTipFilter('Todas')" class="tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-ocean text-white transition-all" data-filter="Todas">Todas</button>
+                        <button onclick="setTipFilter('Todas')" class="tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-ocean text-cream transition-all" data-filter="Todas">Todas</button>
                         <button onclick="setTipFilter('Poupança')" class="tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream text-slatex border border-sand hover:border-ocean transition-all" data-filter="Poupança">Poupança</button>
                         <button onclick="setTipFilter('Despesas da Casa')" class="tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream text-slatex border border-sand hover:border-ocean transition-all" data-filter="Despesas da Casa">Despesas da Casa</button>
                         <button onclick="setTipFilter('Reserva de Emergência')" class="tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream text-slatex border border-sand hover:border-ocean transition-all" data-filter="Reserva de Emergência">Reserva de Emergência</button>
                         <button onclick="setTipFilter('Hábitos')" class="tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream text-slatex border border-sand hover:border-ocean transition-all" data-filter="Hábitos">Hábitos</button>
-                        <button onclick="setTipFilter('Favoritas')" class="tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sun-light text-sun-dark border border-sun/40 hover:border-sun transition-all" data-filter="Favoritas">
-                            <i class="fa-solid fa-star text-sun mr-1"></i>Favoritas
+                        <button onclick="setTipFilter('Favoritas')" class="tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-mint-light text-mint border border-mint/40 hover:border-mint transition-all" data-filter="Favoritas">
+                            <i class="fa-solid fa-star text-mint mr-1"></i>Favoritas
                         </button>
                     </div>
 
@@ -642,10 +811,10 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-graphite mb-1.5">Rendimento líquido mensal</label>
-                        <input type="number" id="profIncome" min="0" step="1000"
+                        <input type="number" id="profIncome" min="0" step="any"
                             class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm text-graphite focus:outline-none focus:border-ocean">
                     </div>
-                    <button onclick="saveProfile()" class="w-full sm:w-auto bg-mint hover:bg-mint-dark text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                    <button onclick="saveProfile()" class="w-full sm:w-auto bg-mint hover:bg-mint-dark text-cream font-bold px-5 py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
                         <i class="fa-solid fa-floppy-disk"></i> Guardar Perfil
                     </button>
                 </div>
@@ -690,8 +859,8 @@
                     </div>
 
                     <div class="flex items-center justify-between pt-1">
-                        <span id="ruleSumStatus" class="text-xs font-semibold text-mint-dark">Total: 100% ✓</span>
-                        <button onclick="saveRule()" class="bg-mint hover:bg-mint-dark text-white font-bold px-5 py-2 rounded-xl text-sm transition-colors shadow-sm">Aplicar Regra</button>
+                        <span id="ruleSumStatus" class="text-xs font-semibold text-mint">Total: 100% ✓</span>
+                        <button onclick="saveRule()" class="bg-mint hover:bg-mint-dark text-cream font-bold px-5 py-2 rounded-xl text-sm transition-colors shadow-sm">Aplicar Regra</button>
                     </div>
                 </div>
             </div>
@@ -722,7 +891,7 @@
                         <h3 class="text-sm font-bold text-sun-dark">Desejos</h3>
                         <div class="flex gap-2">
                             <input type="text" id="newCat-desejos" placeholder="Nova categoria..." class="flex-1 bg-surface border border-sand rounded-lg px-2.5 py-1.5 text-xs text-graphite focus:outline-none focus:border-sun">
-                            <button onclick="addCustomCategory('desejos')" class="bg-sun hover:bg-sun-dark text-graphite px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-plus"></i></button>
+                            <button onclick="addCustomCategory('desejos')" class="bg-sun hover:bg-sun-dark text-cream px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-plus"></i></button>
                         </div>
                         <div id="catList-desejos" class="flex flex-wrap gap-1.5"></div>
                     </div>
@@ -732,7 +901,7 @@
                         <h3 class="text-sm font-bold text-mint-dark">Poupança e Reservas</h3>
                         <div class="flex gap-2">
                             <input type="text" id="newCat-poupanca" placeholder="Nova categoria..." class="flex-1 bg-surface border border-sand rounded-lg px-2.5 py-1.5 text-xs text-graphite focus:outline-none focus:border-mint">
-                            <button onclick="addCustomCategory('poupanca')" class="bg-mint hover:bg-mint-dark text-white px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-plus"></i></button>
+                            <button onclick="addCustomCategory('poupanca')" class="bg-mint hover:bg-mint-dark text-cream px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-plus"></i></button>
                         </div>
                         <div id="catList-poupanca" class="flex flex-wrap gap-1.5"></div>
                     </div>
@@ -792,64 +961,41 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-graphite mb-1">Meta</label>
-                        <input type="number" id="goalTarget" required min="1000" step="500" placeholder="500000"
+                        <input type="number" id="goalTarget" required min="1" step="any" placeholder="500000"
                             class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm text-graphite focus:outline-none focus:border-mint">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-graphite mb-1">Já poupado</label>
-                        <input type="number" id="goalSaved" required min="0" step="500" value="0"
+                        <input type="number" id="goalSaved" required min="0" step="any" value="0"
                             class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm text-graphite focus:outline-none focus:border-mint">
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeGoalModal()" class="px-4 py-2 rounded-xl text-sm text-slatex hover:bg-cream">Cancelar</button>
-                    <button type="submit" class="bg-mint hover:bg-mint-dark text-white font-bold px-5 py-2 rounded-xl text-sm">Criar Meta</button>
+                    <button type="submit" class="bg-mint hover:bg-mint-dark text-cream font-bold px-5 py-2 rounded-xl text-sm">Criar Meta</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Modal: Reforçar Meta -->
-    <div id="contribModal" class="fixed inset-0 bg-graphite/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="contribModal" class="fixed inset-0 bg-cream/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-surface border border-sand rounded-2xl max-w-sm w-full p-6 shadow-xl">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-base font-bold text-graphite">Reforçar Meta</h3>
                 <button onclick="closeContribModal()" class="text-slatex hover:text-graphite"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <p id="contribGoalTitle" class="text-sm text-mint-dark font-semibold mb-3"></p>
+            <p id="contribGoalTitle" class="text-sm text-mint font-semibold mb-3"></p>
             <form onsubmit="handleContribSubmit(event)" class="space-y-4">
                 <input type="hidden" id="contribGoalId">
                 <div>
                     <label class="block text-xs font-semibold text-graphite mb-1">Valor a adicionar</label>
-                    <input type="number" id="contribAmount" required min="100" step="500" placeholder="Ex: 5000"
+                    <input type="number" id="contribAmount" required min="0.01" step="any" placeholder="Ex: 5000"
                         class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm text-graphite focus:outline-none focus:border-mint">
                 </div>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeContribModal()" class="px-4 py-2 rounded-xl text-sm text-slatex hover:bg-cream">Cancelar</button>
                     <button type="submit" class="bg-mint hover:bg-mint-dark text-white font-bold px-5 py-2 rounded-xl text-sm">Adicionar</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal: Reforçar Meta -->
-    <div id="contribModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-navy-900 border border-navy-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-bold text-white">Reforçar Meta</h3>
-                <button onclick="closeContribModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <p id="contribGoalTitle" class="text-sm text-tealx-500 font-semibold mb-3"></p>
-            <form onsubmit="handleContribSubmit(event)" class="space-y-4">
-                <input type="hidden" id="contribGoalId">
-                <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1">Valor a adicionar</label>
-                    <input type="number" id="contribAmount" required min="100" step="500" placeholder="Ex: 5000"
-                        class="w-full bg-navy-950 border border-navy-600 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-tealx-500">
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button type="button" onclick="closeContribModal()" class="px-4 py-2 rounded-xl text-sm text-slate-300 hover:bg-navy-800">Cancelar</button>
-                    <button type="submit" class="bg-tealx-500 hover:bg-tealx-600 text-navy-950 font-bold px-5 py-2 rounded-xl text-sm">Adicionar</button>
                 </div>
             </form>
         </div>
@@ -954,18 +1100,30 @@
         let state = loadState();
         let donutChartInstance = null;
         let barChartInstance = null;
+        let compareMonthsChartInstance = null;
+        let yearEvolutionChartInstance = null;
+        let compareYearsChartInstance = null;
         let currentTipFilter = 'Todas';
         let currentDailyTipId = getDeterministicDailyTipId();
+
+        function ensureExtendedState(s) {
+            if (!s.categories) s.categories = {};
+            if (!s.categories.receita) {
+                s.categories.receita = ['Salário', 'Freelance / Extra', 'Vendas', 'Outros rendimentos'];
+            }
+            if (!s.budgets) s.budgets = {};
+            return s;
+        }
 
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    return Object.assign(createDefaultState(), parsed);
+                    return ensureExtendedState(Object.assign(createDefaultState(), parsed));
                 }
             } catch (e) { console.error(e); }
-            const def = createDefaultState();
+            const def = ensureExtendedState(createDefaultState());
             saveState(def);
             return def;
         }
@@ -1016,7 +1174,7 @@
             const isFav = (state.favoriteTips || []).includes(tip.id);
             const favBtn = document.getElementById('dailyTipFavBtn');
             favBtn.innerHTML = isFav
-                ? `<i class="fa-solid fa-star text-sun"></i><span class="text-sun-dark">Guardada</span>`
+                ? `<i class="fa-solid fa-star text-mint"></i><span class="text-mint">Guardada</span>`
                 : `<i class="fa-regular fa-star"></i><span>Favorito</span>`;
         }
 
@@ -1044,9 +1202,9 @@
             currentTipFilter = filter;
             document.querySelectorAll('.tip-filter-btn').forEach(btn => {
                 if (btn.dataset.filter === filter) {
-                    btn.className = 'tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-ocean text-white transition-all shadow-sm';
+                    btn.className = 'tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-ocean text-cream transition-all shadow-sm';
                 } else {
-                    btn.className = `tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${btn.dataset.filter === 'Favoritas' ? 'bg-sun-light text-sun-dark border border-sun/40 hover:border-sun' : 'bg-cream text-slatex border border-sand hover:border-ocean'}`;
+                    btn.className = `tip-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${btn.dataset.filter === 'Favoritas' ? 'bg-mint-light text-mint border border-mint/40 hover:border-mint' : 'bg-cream text-slatex border border-sand hover:border-ocean'}`;
                 }
             });
             renderTipsLibrary();
@@ -1087,21 +1245,26 @@
         }
 
         function renderChecklist() {
-            const done = state.checklistDone || [];
             const container = document.getElementById('checklistItems');
+            if (!container) return;
+            const done = state.checklistDone || [];
+            const total = CHECKLIST_DEF.length;
+            const count = CHECKLIST_DEF.filter(i => done.includes(i.id)).length;
+            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+            document.getElementById('checklistScore').textContent = `${count} / ${total}`;
+            document.getElementById('checklistBar').style.width = `${pct}%`;
+
             container.innerHTML = CHECKLIST_DEF.map(item => {
                 const checked = done.includes(item.id);
                 return `
-                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-cream border border-sand cursor-pointer hover:border-mint/60 transition-colors">
-                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklist('${item.id}')" class="mt-0.5 accent-[#2E9E6B] w-4 h-4 rounded">
-                        <span class="text-xs leading-snug ${checked ? 'text-slatex/70 line-through' : 'text-graphite font-medium'}">${item.label}</span>
+                    <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-sand hover:border-mint cursor-pointer transition-colors">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklist('${item.id}')"
+                            class="w-4 h-4 rounded accent-[#2E9E6B] cursor-pointer">
+                        <span class="text-xs font-medium ${checked ? 'line-through text-slatex' : 'text-graphite'}">${item.label}</span>
                     </label>
                 `;
             }).join('');
-            const score = done.length;
-            const total = CHECKLIST_DEF.length;
-            document.getElementById('checklistScore').textContent = `${score} / ${total}`;
-            document.getElementById('checklistBar').style.width = `${Math.round((score / total) * 100)}%`;
         }
 
         function toggleChecklist(id) {
@@ -1115,9 +1278,44 @@
             renderChecklist();
         }
 
+        // Global Month Navigation
+        function shiftMonth(delta) {
+            const [y, m] = (state.selectedMonth || getCurrentMonthStr()).split('-').map(Number);
+            const d = new Date(y, m - 1 + delta, 1);
+            state.selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            saveState();
+            syncMonthInputs();
+            updateDashboard();
+            renderTransactions();
+            renderBudgetView();
+            renderComparisons();
+        }
+
+        function getPrevMonthStr(monthStr) {
+            const [y, m] = monthStr.split('-').map(Number);
+            const d = new Date(y, m - 2, 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function getMonthTotalsByStr(monthStr) {
+            return (state.transactions || [])
+                .filter(tx => tx.date && tx.date.startsWith(monthStr))
+                .reduce((acc, tx) => {
+                    const amt = Number(tx.amount) || 0;
+                    if (tx.category === 'receita') acc.receita += amt;
+                    else if (acc[tx.category] !== undefined) acc[tx.category] += amt;
+                    return acc;
+                }, { receita: 0, necessidades: 0, desejos: 0, poupanca: 0 });
+        }
+
+        function getEffectiveIncome(monthStr = state.selectedMonth) {
+            const t = getMonthTotalsByStr(monthStr);
+            return t.receita > 0 ? t.receita : (Number(state.income) || 0);
+        }
+
         // Tabs
         function switchTab(tab) {
-            ['painel', 'lancamentos', 'metas', 'educacao', 'personalizar'].forEach(v => {
+            ['painel', 'lancamentos', 'orcamento', 'comparacao', 'metas', 'educacao', 'personalizar'].forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
                 document.getElementById(`tab-${v}`).className = 'tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slatex hover:text-graphite hover:bg-surface whitespace-nowrap';
             });
@@ -1126,6 +1324,8 @@
 
             if (tab === 'painel') updateDashboard();
             if (tab === 'lancamentos') renderTransactions();
+            if (tab === 'orcamento') renderBudgetView();
+            if (tab === 'comparacao') renderComparisons();
             if (tab === 'metas') { updateEmergencyCalculator(); renderGoals(); }
             if (tab === 'educacao') { renderTipsLibrary(); renderChecklist(); }
             if (tab === 'personalizar') renderPersonalizeView();
@@ -1191,7 +1391,7 @@
             const status = document.getElementById('ruleSumStatus');
             if (sum === 100) {
                 status.textContent = 'Total: 100% ✓';
-                status.className = 'text-xs font-semibold text-mint-dark';
+                status.className = 'text-xs font-semibold text-mint';
             } else {
                 status.textContent = `Total: ${sum}% (deve somar 100%)`;
                 status.className = 'text-xs font-semibold text-coral';
@@ -1268,7 +1468,7 @@
             return getMonthTransactions().reduce((acc, tx) => {
                 acc[tx.category] = (acc[tx.category] || 0) + Number(tx.amount);
                 return acc;
-            }, { necessidades: 0, desejos: 0, poupanca: 0 });
+            }, { receita: 0, necessidades: 0, desejos: 0, poupanca: 0 });
         }
 
         function updateStatusBadge(elId, pct, targetPct, isSavings = false) {
@@ -1294,13 +1494,15 @@
 
         function updateDashboard() {
             const r = state.rule || { necessidades: 50, desejos: 30, poupanca: 20 };
-            const income = state.income || 0;
             const totals = getCategoryTotals();
+            const income = totals.receita > 0 ? totals.receita : (state.income || 0);
             const totalExpenses = totals.necessidades + totals.desejos;
             const balance = income - totalExpenses;
             const savingsRate = income > 0 ? Math.round((totals.poupanca / income) * 100) : 0;
 
-            document.getElementById('activeRuleSummary').textContent = `Regra ativa: ${r.necessidades}% Necessidades / ${r.desejos}% Desejos / ${r.poupanca}% Poupança`;
+            document.getElementById('activeRuleSummary').textContent = totals.receita > 0
+                ? `Rendimento real registado neste mês: ${formatMoney(totals.receita)} (Regra ${r.necessidades}/${r.desejos}/${r.poupanca})`
+                : `Regra ativa: ${r.necessidades}% Necessidades / ${r.desejos}% Desejos / ${r.poupanca}% Poupança`;
             document.getElementById('trackerSectionTitle').innerHTML = `<i class="fa-solid fa-layer-group text-ocean"></i> Acompanhamento da Regra ${r.necessidades}-${r.desejos}-${r.poupanca}`;
 
             document.getElementById('incomeInput').value = income;
@@ -1489,19 +1691,22 @@
                 return;
             }
             const badges = {
+                receita: { label: 'Receita Real', cls: 'bg-mint-light text-mint-dark border-mint/40' },
                 necessidades: { label: 'Necessidades', cls: 'bg-ocean-light text-ocean border-ocean/25' },
                 desejos: { label: 'Desejos', cls: 'bg-sun-light text-sun-dark border-sun/40' },
                 poupanca: { label: 'Poupança', cls: 'bg-mint-light text-mint-dark border-mint/30' }
             };
             tbody.innerHTML = filtered.map(tx => {
                 const b = badges[tx.category] || badges.necessidades;
+                const valCls = tx.category === 'receita' ? 'text-mint-dark' : 'text-graphite';
+                const prefix = tx.category === 'receita' ? '+ ' : '';
                 return `
                     <tr class="hover:bg-cream/70 transition-colors">
                         <td class="py-3 px-4 text-slatex text-xs whitespace-nowrap">${tx.date}</td>
                         <td class="py-3 px-4 font-semibold text-graphite">${tx.desc}</td>
                         <td class="py-3 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${b.cls}">${b.label}</span></td>
                         <td class="py-3 px-4 text-slatex text-xs">${tx.subcategory}</td>
-                        <td class="py-3 px-4 text-right font-bold text-graphite whitespace-nowrap">${formatMoney(tx.amount)}</td>
+                        <td class="py-3 px-4 text-right font-bold ${valCls} whitespace-nowrap">${prefix}${formatMoney(tx.amount)}</td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">
                             <button onclick="editTransaction('${tx.id}')" class="p-1.5 text-slatex hover:text-ocean transition-colors"><i class="fa-solid fa-pen"></i></button>
                             <button onclick="deleteTransaction('${tx.id}')" class="p-1.5 text-slatex hover:text-coral ml-1 transition-colors"><i class="fa-solid fa-trash"></i></button>
@@ -1511,11 +1716,322 @@
             }).join('');
         }
 
+        // ==================== ORÇAMENTO REAL (ORÇADO VS. REAL) ====================
+        function getMonthBudget(monthStr = state.selectedMonth) {
+            if (!state.budgets) state.budgets = {};
+            if (!state.budgets[monthStr]) state.budgets[monthStr] = {};
+            return state.budgets[monthStr];
+        }
+
+        function setBudgetValue(group, cat, val) {
+            const b = getMonthBudget();
+            if (!b[group]) b[group] = {};
+            b[group][cat] = Math.max(0, Number(val) || 0);
+            saveState();
+            renderBudgetView();
+        }
+
+        function copyPrevMonthBudget() {
+            const prev = getPrevMonthStr(state.selectedMonth);
+            if (!state.budgets || !state.budgets[prev] || Object.keys(state.budgets[prev]).length === 0) {
+                showToast(`Não existe orçamento guardado em ${prev}.`, 'error');
+                return;
+            }
+            state.budgets[state.selectedMonth] = JSON.parse(JSON.stringify(state.budgets[prev]));
+            saveState();
+            renderBudgetView();
+            showToast(`Orçamento copiado de ${prev}!`);
+        }
+
+        function fillBudgetByRule() {
+            const r = state.rule || { necessidades: 50, desejos: 30, poupanca: 20 };
+            const inc = getEffectiveIncome();
+            const b = { receita: {}, necessidades: {}, desejos: {}, poupanca: {} };
+            const recCats = state.categories.receita || ['Salário'];
+            b.receita[recCats[0]] = Math.round(inc);
+
+            [['necessidades', r.necessidades], ['desejos', r.desejos], ['poupanca', r.poupanca]].forEach(([grp, pct]) => {
+                const cats = state.categories[grp] || [];
+                const total = inc * (pct / 100);
+                const perCat = cats.length > 0 ? Math.round(total / cats.length) : 0;
+                cats.forEach(c => b[grp][c] = perCat);
+            });
+            state.budgets[state.selectedMonth] = b;
+            saveState();
+            renderBudgetView();
+            showToast(`Orçamento preenchido pela regra ${r.necessidades}-${r.desejos}-${r.poupanca}!`);
+        }
+
+        function renderBudgetView() {
+            const container = document.getElementById('budgetGroupsContainer');
+            if (!container) return;
+            document.getElementById('budgetMonthSubtitle').textContent = `Compare o que planeou gastar/receber com os valores reais de ${state.selectedMonth}.`;
+
+            const budget = getMonthBudget();
+            const monthTx = getMonthTransactions();
+            const groups = [
+                { key: 'receita', label: 'Rendas / Receitas Reais', color: 'mint' },
+                { key: 'necessidades', label: 'Necessidades (Essenciais)', color: 'ocean' },
+                { key: 'desejos', label: 'Desejos e Lazer', color: 'sun' },
+                { key: 'poupanca', label: 'Poupança e Reservas', color: 'mint' }
+            ];
+
+            let totalPlannedExp = 0;
+            let totalActualExp = 0;
+
+            container.innerHTML = groups.map(g => {
+                const cats = state.categories[g.key] || [];
+                const rowsHtml = cats.map(cat => {
+                    const planned = (budget[g.key] && Number(budget[g.key][cat])) || 0;
+                    const actual = monthTx.filter(t => t.category === g.key && t.subcategory === cat).reduce((s, t) => s + Number(t.amount), 0);
+                    if (g.key === 'necessidades' || g.key === 'desejos') {
+                        totalPlannedExp += planned;
+                        totalActualExp += actual;
+                    }
+                    const diff = g.key === 'receita' ? actual - planned : planned - actual;
+                    const over = (g.key === 'necessidades' || g.key === 'desejos') && planned > 0 && actual > planned;
+                    const pct = planned > 0 ? Math.min(100, Math.round((actual / planned) * 100)) : (actual > 0 ? 100 : 0);
+                    const barColor = over ? 'bg-coral' : (g.color === 'ocean' ? 'bg-ocean' : g.color === 'sun' ? 'bg-sun' : 'bg-mint');
+                    const diffCls = diff >= 0 ? 'text-mint-dark' : 'text-coral';
+                    return `
+                        <tr class="hover:bg-cream/60">
+                            <td class="py-2.5 px-3 font-medium text-graphite">${cat}</td>
+                            <td class="py-2 px-3 text-right w-36">
+                                <input type="number" step="any" min="0" value="${planned || ''}" placeholder="0"
+                                    onchange="setBudgetValue('${g.key}', '${cat.replace(/'/g, "\\'")}', this.value)"
+                                    class="w-full bg-cream border border-sand rounded-lg px-2 py-1 text-right text-xs font-semibold text-graphite focus:outline-none focus:border-ocean">
+                            </td>
+                            <td class="py-2.5 px-3 text-right font-bold text-graphite whitespace-nowrap">${formatMoney(actual)}</td>
+                            <td class="py-2.5 px-3 text-right font-bold ${diffCls} whitespace-nowrap">${diff >= 0 ? '+' : ''}${formatMoney(diff)}</td>
+                            <td class="py-2.5 px-3 w-40">
+                                <div class="w-full h-2 bg-cream rounded-full overflow-hidden border border-sand">
+                                    <div class="progress-bar-fill h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                return `
+                    <div>
+                        <h3 class="text-sm font-bold text-${g.color === 'sun' ? 'sun-dark' : g.color} mb-2">${g.label}</h3>
+                        <div class="overflow-x-auto rounded-xl border border-sand">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead class="bg-cream text-slatex uppercase border-b border-sand">
+                                    <tr>
+                                        <th class="py-2 px-3 font-semibold">Categoria</th>
+                                        <th class="py-2 px-3 font-semibold text-right">Orçado</th>
+                                        <th class="py-2 px-3 font-semibold text-right">Real</th>
+                                        <th class="py-2 px-3 font-semibold text-right">Diferença</th>
+                                        <th class="py-2 px-3 font-semibold">Progresso</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-sand bg-surface">${rowsHtml}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const totalDiff = totalPlannedExp - totalActualExp;
+            document.getElementById('budTotalPlanned').textContent = formatMoney(totalPlannedExp);
+            document.getElementById('budTotalActual').textContent = formatMoney(totalActualExp);
+            const diffEl = document.getElementById('budTotalDiff');
+            diffEl.textContent = `${totalDiff >= 0 ? '+' : ''}${formatMoney(totalDiff)}`;
+            diffEl.className = `text-xl font-bold mt-1 ${totalDiff >= 0 ? 'text-mint' : 'text-coral'}`;
+        }
+
+        // ==================== COMPARAÇÃO (MESES & ANOS) ====================
+        function getAvailableYears() {
+            const years = new Set([new Date().getFullYear(), Number((state.selectedMonth || getCurrentMonthStr()).split('-')[0])]);
+            (state.transactions || []).forEach(tx => {
+                if (tx.date && tx.date.length >= 4) years.add(Number(tx.date.slice(0, 4)));
+            });
+            return Array.from(years).sort((a, b) => b - a);
+        }
+
+        function getYearTotals(year) {
+            const prefix = `${year}-`;
+            return (state.transactions || [])
+                .filter(tx => tx.date && tx.date.startsWith(prefix))
+                .reduce((acc, tx) => {
+                    const amt = Number(tx.amount) || 0;
+                    if (tx.category === 'receita') acc.receita += amt;
+                    else if (acc[tx.category] !== undefined) acc[tx.category] += amt;
+                    return acc;
+                }, { receita: 0, necessidades: 0, desejos: 0, poupanca: 0 });
+        }
+
+        function renderComparisons() {
+            const mAInput = document.getElementById('compareMonthA');
+            const mBInput = document.getElementById('compareMonthB');
+            if (!mAInput || !mBInput) return;
+
+            if (!mAInput.value) mAInput.value = getPrevMonthStr(state.selectedMonth);
+            if (!mBInput.value) mBInput.value = state.selectedMonth;
+            const mA = mAInput.value;
+            const mB = mBInput.value;
+
+            const tA = getMonthTotalsByStr(mA);
+            const tB = getMonthTotalsByStr(mB);
+            const incA = tA.receita > 0 ? tA.receita : (state.income || 0);
+            const incB = tB.receita > 0 ? tB.receita : (state.income || 0);
+            const expA = tA.necessidades + tA.desejos;
+            const expB = tB.necessidades + tB.desejos;
+            const rateA = incA > 0 ? Math.round((tA.poupanca / incA) * 100) : 0;
+            const rateB = incB > 0 ? Math.round((tB.poupanca / incB) * 100) : 0;
+
+            const kpis = [
+                { label: 'Rendimento Real', a: incA, b: incB, goodUp: true },
+                { label: 'Despesas Totais', a: expA, b: expB, goodUp: false },
+                { label: 'Poupança Real', a: tA.poupanca, b: tB.poupanca, goodUp: true },
+                { label: 'Taxa de Poupança', a: rateA, b: rateB, isPct: true, goodUp: true }
+            ];
+            document.getElementById('compareMonthKpis').innerHTML = kpis.map(k => {
+                const diff = k.b - k.a;
+                const pctVar = (!k.isPct && k.a > 0) ? ` (${diff >= 0 ? '+' : ''}${Math.round((diff / k.a) * 100)}%)` : '';
+                const isGood = k.goodUp ? diff >= 0 : diff <= 0;
+                const cls = diff === 0 ? 'text-slatex' : (isGood ? 'text-mint-dark' : 'text-coral');
+                return `
+                    <div class="bg-cream rounded-xl p-4 border border-sand">
+                        <p class="text-xs font-semibold text-slatex uppercase">${k.label}</p>
+                        <p class="text-lg font-bold text-graphite mt-1">${k.isPct ? k.b + '%' : formatMoney(k.b)}</p>
+                        <p class="text-[11px] text-slatex mt-0.5">vs ${k.isPct ? k.a + '%' : formatMoney(k.a)}</p>
+                        <p class="text-xs font-bold mt-1 ${cls}">${diff >= 0 ? '+' : ''}${k.isPct ? diff + ' p.p.' : formatMoney(diff)}${pctVar}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const cmCtx = document.getElementById('compareMonthsChart').getContext('2d');
+            if (compareMonthsChartInstance) compareMonthsChartInstance.destroy();
+            compareMonthsChartInstance = new Chart(cmCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Receitas', 'Necessidades', 'Desejos', 'Poupança'],
+                    datasets: [
+                        { label: mA, data: [incA, tA.necessidades, tA.desejos, tA.poupanca], backgroundColor: '#D6CFC0', borderRadius: 6 },
+                        { label: mB, data: [incB, tB.necessidades, tB.desejos, tB.poupanca], backgroundColor: ['#2E9E6B', '#1F4E79', '#F5A623', '#2E9E6B'], borderRadius: 6 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${formatMoney(c.parsed.y)}` } } },
+                    scales: { y: { ticks: { callback: v => v >= 1000 ? (v / 1000) + 'k' : v }, grid: { color: '#E6E1D6' } }, x: { grid: { display: false } } }
+                }
+            });
+
+            // Year selectors
+            const years = getAvailableYears();
+            if (years.length === 1) years.push(years[0] - 1);
+            const evSel = document.getElementById('evolutionYearSelect');
+            const yASel = document.getElementById('compareYearA');
+            const yBSel = document.getElementById('compareYearB');
+            if (!evSel.options.length) {
+                const opts = years.map(y => `<option value="${y}">${y}</option>`).join('');
+                evSel.innerHTML = opts;
+                yASel.innerHTML = opts;
+                yBSel.innerHTML = opts;
+                evSel.value = years[0];
+                yASel.value = years[1] || years[0];
+                yBSel.value = years[0];
+            }
+
+            // Year Evolution (12 months)
+            const evYear = Number(evSel.value);
+            const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            const recArr = [], expArr = [], savArr = [];
+            let tbodyHtml = '';
+            for (let m = 1; m <= 12; m++) {
+                const ms = `${evYear}-${String(m).padStart(2, '0')}`;
+                const mt = getMonthTotalsByStr(ms);
+                const exp = mt.necessidades + mt.desejos;
+                const bal = mt.receita - exp;
+                recArr.push(mt.receita); expArr.push(exp); savArr.push(mt.poupanca);
+                tbodyHtml += `
+                    <tr class="hover:bg-cream/60">
+                        <td class="py-2 px-3 font-semibold text-graphite">${monthNames[m - 1]} ${evYear}</td>
+                        <td class="py-2 px-3 text-right text-mint-dark font-medium">${formatMoney(mt.receita)}</td>
+                        <td class="py-2 px-3 text-right text-ocean font-medium">${formatMoney(exp)}</td>
+                        <td class="py-2 px-3 text-right text-sun-dark font-medium">${formatMoney(mt.poupanca)}</td>
+                        <td class="py-2 px-3 text-right font-bold ${bal >= 0 ? 'text-mint-dark' : 'text-coral'}">${formatMoney(bal)}</td>
+                    </tr>
+                `;
+            }
+            document.getElementById('yearEvolutionTableBody').innerHTML = tbodyHtml;
+
+            const evCtx = document.getElementById('yearEvolutionChart').getContext('2d');
+            if (yearEvolutionChartInstance) yearEvolutionChartInstance.destroy();
+            yearEvolutionChartInstance = new Chart(evCtx, {
+                type: 'line',
+                data: {
+                    labels: monthNames,
+                    datasets: [
+                        { label: 'Receitas Reais', data: recArr, borderColor: '#2E9E6B', backgroundColor: '#2E9E6B22', tension: 0.3, fill: true },
+                        { label: 'Despesas Reais', data: expArr, borderColor: '#1F4E79', backgroundColor: 'transparent', tension: 0.3 },
+                        { label: 'Poupança Real', data: savArr, borderColor: '#F5A623', backgroundColor: 'transparent', tension: 0.3 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${formatMoney(c.parsed.y)}` } } },
+                    scales: { y: { ticks: { callback: v => v >= 1000 ? (v / 1000) + 'k' : v }, grid: { color: '#E6E1D6' } }, x: { grid: { display: false } } }
+                }
+            });
+
+            // Year vs Year
+            const yA = Number(yASel.value);
+            const yB = Number(yBSel.value);
+            const ytA = getYearTotals(yA);
+            const ytB = getYearTotals(yB);
+            const yExpA = ytA.necessidades + ytA.desejos;
+            const yExpB = ytB.necessidades + ytB.desejos;
+            const yBalA = ytA.receita - yExpA;
+            const yBalB = ytB.receita - yExpB;
+
+            document.getElementById('thYearA').textContent = yA;
+            document.getElementById('thYearB').textContent = yB;
+            const yRows = [
+                { name: 'Receitas Totais', a: ytA.receita, b: ytB.receita },
+                { name: 'Despesas Totais', a: yExpA, b: yExpB },
+                { name: 'Poupança Total', a: ytA.poupanca, b: ytB.poupanca },
+                { name: 'Saldo Acumulado', a: yBalA, b: yBalB }
+            ];
+            document.getElementById('compareYearsTableBody').innerHTML = yRows.map(r => {
+                const diff = r.b - r.a;
+                return `
+                    <tr>
+                        <td class="py-2 px-3 font-semibold text-graphite">${r.name}</td>
+                        <td class="py-2 px-3 text-right text-slatex">${formatMoney(r.a)}</td>
+                        <td class="py-2 px-3 text-right font-bold text-graphite">${formatMoney(r.b)}</td>
+                        <td class="py-2 px-3 text-right font-bold ${diff >= 0 ? 'text-mint-dark' : 'text-coral'}">${diff >= 0 ? '+' : ''}${formatMoney(diff)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const cyCtx = document.getElementById('compareYearsChart').getContext('2d');
+            if (compareYearsChartInstance) compareYearsChartInstance.destroy();
+            compareYearsChartInstance = new Chart(cyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Receitas', 'Despesas', 'Poupança', 'Saldo'],
+                    datasets: [
+                        { label: String(yA), data: [ytA.receita, yExpA, ytA.poupanca, yBalA], backgroundColor: '#D6CFC0', borderRadius: 6 },
+                        { label: String(yB), data: [ytB.receita, yExpB, ytB.poupanca, yBalB], backgroundColor: '#1F4E79', borderRadius: 6 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${formatMoney(c.parsed.y)}` } } },
+                    scales: { y: { ticks: { callback: v => v >= 1000 ? (v / 1000) + 'k' : v }, grid: { color: '#E6E1D6' } }, x: { grid: { display: false } } }
+                }
+            });
+        }
+
         // Export CSV & JSON Backup
         function exportToExcelCSV() {
             const code = getCurrCode();
             const rows = [['Data', 'Descrição', 'Grupo', 'Categoria', `Valor (${code})`]];
-            const map = { necessidades: 'Necessidades', desejos: 'Desejos', poupanca: 'Poupança' };
+            const map = { receita: 'Renda / Receita Real', necessidades: 'Necessidades', desejos: 'Desejos', poupanca: 'Poupança' };
             state.transactions.forEach(tx => rows.push([tx.date, `"${tx.desc.replace(/"/g, '""')}"`, map[tx.category] || tx.category, `"${tx.subcategory.replace(/"/g, '""')}"`, tx.amount]));
             const blob = new Blob(['\uFEFF' + rows.map(r => r.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
             const a = document.createElement('a');
@@ -1560,7 +2076,7 @@
             const months = state.emergencyMonths || 6;
             [3, 6, 12].forEach(m => {
                 document.getElementById(`emBtn-${m}`).className = m === months
-                    ? 'em-month-btn py-2.5 rounded-xl text-sm font-semibold border transition-all bg-mint border-mint text-white shadow-sm'
+                    ? 'em-month-btn py-2.5 rounded-xl text-sm font-semibold border transition-all bg-mint border-mint text-cream shadow-sm'
                     : 'em-month-btn py-2.5 rounded-xl text-sm font-semibold border transition-all bg-cream border-sand text-graphite hover:border-ocean';
             });
             const inputEl = document.getElementById('emCurrentSaved');
@@ -1645,6 +2161,8 @@
             updateSubcategories();
             updateDashboard();
             renderTransactions();
+            renderBudgetView();
+            renderComparisons();
             updateEmergencyCalculator();
             renderGoals();
             renderTipsLibrary();
