@@ -737,6 +737,62 @@
         </div>
     </footer>
 
+    <!-- ==================== ASSISTENTE INTEGRADO ==================== -->
+    <div id="assistantWidget" class="fixed bottom-4 left-4 z-40">
+        <!-- Botão Flutuante -->
+        <button type="button" id="assistantToggleBtn" onclick="toggleAssistantDrawer()" aria-label="Abrir Assistente Sobra Sim" class="bg-ocean hover:bg-ocean-dark text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 transition-transform active:scale-95">
+            <span class="w-6 h-6 rounded-full bg-sun text-ocean flex items-center justify-center font-extrabold text-xs">
+                <i class="fa-solid fa-robot"></i>
+            </span>
+            <span>Assistente</span>
+        </button>
+
+        <!-- Janela de Conversa -->
+        <div id="assistantDrawer" class="hidden mt-2 w-[calc(100vw-2rem)] sm:w-96 max-h-[75vh] bg-surface border border-sand rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="bg-ocean text-white px-4 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-sun text-ocean flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-robot"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <h3 class="text-sm font-extrabold leading-tight truncate">Assistente Sobra Sim</h3>
+                        <p class="text-[11px] text-white/80 truncate">Finanças pessoais e guia da plataforma</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleAssistantDrawer()" aria-label="Fechar Assistente" class="text-white/80 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- Perguntas Rápidas -->
+            <div class="px-3 py-2 bg-cream border-b border-sand flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+                <button type="button" onclick="askAssistantQuick('Como está o meu mês?')" class="px-2.5 py-1 rounded-full bg-surface border border-sand text-[11px] font-bold text-ocean whitespace-nowrap hover:bg-ocean-light transition-colors">
+                    Como está o meu mês?
+                </button>
+                <button type="button" onclick="askAssistantQuick('Onde registo rendas e despesas?')" class="px-2.5 py-1 rounded-full bg-surface border border-sand text-[11px] font-bold text-ocean whitespace-nowrap hover:bg-ocean-light transition-colors">
+                    Rendas e despesas
+                </button>
+                <button type="button" onclick="askAssistantQuick('Como criar reserva de emergência?')" class="px-2.5 py-1 rounded-full bg-surface border border-sand text-[11px] font-bold text-ocean whitespace-nowrap hover:bg-ocean-light transition-colors">
+                    Reserva de emergência
+                </button>
+                <button type="button" onclick="askAssistantQuick('Dicas para fazer sobrar mais')" class="px-2.5 py-1 rounded-full bg-surface border border-sand text-[11px] font-bold text-ocean whitespace-nowrap hover:bg-ocean-light transition-colors">
+                    Fazer sobrar mais
+                </button>
+            </div>
+
+            <!-- Mensagens -->
+            <div id="assistantMessages" class="flex-1 p-3.5 space-y-3 overflow-y-auto text-xs sm:text-sm bg-cream/40"></div>
+
+            <!-- Input -->
+            <form onsubmit="handleAssistantSubmit(event)" class="p-2.5 bg-surface border-t border-sand flex items-center gap-2 shrink-0">
+                <input type="text" id="assistantInput" maxlength="240" placeholder="Pergunte sobre finanças ou como usar o app..." class="flex-1 bg-cream border border-sand rounded-xl px-3 py-2 text-xs sm:text-sm text-graphite focus:outline-none focus:border-ocean">
+                <button type="submit" aria-label="Enviar mensagem" class="bg-mint hover:bg-mint-dark text-white w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODAL DE CONTA ==================== -->
     <div id="authModal" class="fixed inset-0 z-50 hidden bg-graphite/50 backdrop-blur-[1px] flex items-center justify-center p-4">
         <div class="bg-surface border border-sand rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
@@ -750,12 +806,26 @@
             <div id="authActiveUserBox" class="hidden bg-mint-light border border-mint/30 rounded-xl p-3.5 space-y-2">
                 <p class="text-xs font-bold text-mint-dark">Sessão iniciada como:</p>
                 <p id="authActiveUserEmail" class="text-sm font-extrabold text-graphite break-all"></p>
-                <button type="button" onclick="signOutAccount()" class="mt-1 bg-white hover:bg-coral-light text-coral-dark border border-coral/30 text-xs font-bold px-3.5 py-1.5 rounded-xl transition-colors">
-                    Terminar Sessão
-                </button>
+                <p class="text-[11px] text-slatex leading-relaxed">
+                    Os seus dados estão guardados neste dispositivo. Para os levar para outro aparelho (telemóvel ↔ computador), use <strong>Exportar / Restaurar Backup</strong> no separador <strong>Personalizar</strong>.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onclick="exportBackupJSON()" class="bg-ocean hover:bg-ocean-dark text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors">
+                        <i class="fa-solid fa-download mr-1"></i> Exportar Dados
+                    </button>
+                    <button type="button" onclick="closeAuthModal(); switchTab('personalizar');" class="bg-white hover:bg-sand/60 text-ocean border border-ocean/25 text-xs font-bold px-3 py-1.5 rounded-xl transition-colors">
+                        <i class="fa-solid fa-upload mr-1"></i> Restaurar noutro aparelho
+                    </button>
+                    <button type="button" onclick="signOutAccount()" class="bg-white hover:bg-coral-light text-coral-dark border border-coral/30 text-xs font-bold px-3.5 py-1.5 rounded-xl transition-colors">
+                        Terminar Sessão
+                    </button>
+                </div>
             </div>
 
             <div id="authFormContainer" class="space-y-3">
+                <div class="bg-sun-light border border-sun/40 rounded-xl px-3 py-2 text-[11px] text-graphite leading-relaxed">
+                    <strong class="text-sun-dark"><i class="fa-solid fa-circle-info mr-1"></i>Acesso em vários dispositivos:</strong> As contas criadas aqui ficam guardadas localmente neste navegador. Para aceder aos mesmos dados no telemóvel e no computador, exporte o backup em <strong>Personalizar → Backup JSON</strong> e restaure no outro aparelho.
+                </div>
                 <div class="grid grid-cols-2 gap-2 bg-cream p-1 rounded-xl border border-sand">
                     <button type="button" id="modeLoginBtn" onclick="setAuthMode('login')" class="py-1.5 rounded-lg text-xs font-bold bg-ocean text-white">Entrar</button>
                     <button type="button" id="modeRegisterBtn" onclick="setAuthMode('register')" class="py-1.5 rounded-lg text-xs font-bold text-slatex">Criar Conta</button>
@@ -800,6 +870,99 @@
     <!-- Notificação Toast -->
     <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-graphite text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-lg"></div>
 
+    <!-- ==================== CONFIGURAÇÃO DA NUVEM (FIREBASE) ==================== -->
+    <script type="module">
+        /**
+         * Cole aqui as credenciais do seu projeto Firebase (Authentication + Firestore)
+         * para sincronizar contas e dados automaticamente entre telemóvel e computador.
+         * Enquanto "apiKey" estiver vazio, o Sobra Sim funciona em modo local.
+         */
+        const FIREBASE_CONFIG = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
+
+        const isConfigured = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+
+        if (isConfigured) {
+            try {
+                const [{ initializeApp }, authMod, dbMod] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+                ]);
+
+                const app = initializeApp(FIREBASE_CONFIG);
+                const auth = authMod.getAuth(app);
+                const db = dbMod.getFirestore(app);
+
+                window.__sobraCloud = {
+                    enabled: true,
+                    auth,
+                    db,
+                    uid: null,
+                    email: null,
+                    unsubscribe: null,
+                    async signIn(email, pass) {
+                        const cred = await authMod.signInWithEmailAndPassword(auth, email, pass);
+                        return cred.user;
+                    },
+                    async register(email, pass) {
+                        const cred = await authMod.createUserWithEmailAndPassword(auth, email, pass);
+                        return cred.user;
+                    },
+                    async signOut() {
+                        if (this.unsubscribe) {
+                            this.unsubscribe();
+                            this.unsubscribe = null;
+                        }
+                        await authMod.signOut(auth);
+                    },
+                    async saveUserState(data) {
+                        if (!this.uid) return;
+                        const ref = dbMod.doc(db, "sobra_sim_users", this.uid);
+                        await dbMod.setDoc(ref, { state: data, updatedAt: Date.now() }, { merge: true });
+                    },
+                    listenUserState(uid, onData) {
+                        if (this.unsubscribe) this.unsubscribe();
+                        const ref = dbMod.doc(db, "sobra_sim_users", uid);
+                        this.unsubscribe = dbMod.onSnapshot(ref, (snap) => {
+                            if (snap.exists()) {
+                                const payload = snap.data();
+                                if (payload && payload.state) onData(payload.state);
+                            }
+                        });
+                    }
+                };
+
+                authMod.onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        window.__sobraCloud.uid = user.uid;
+                        window.__sobraCloud.email = user.email || "";
+                        if (typeof window.onCloudAuthChange === "function") {
+                            window.onCloudAuthChange(user);
+                        }
+                    } else {
+                        window.__sobraCloud.uid = null;
+                        window.__sobraCloud.email = null;
+                        if (typeof window.onCloudAuthChange === "function") {
+                            window.onCloudAuthChange(null);
+                        }
+                    }
+                });
+            } catch (err) {
+                console.warn("Falha ao iniciar nuvem Firebase:", err);
+                window.__sobraCloud = { enabled: false };
+            }
+        } else {
+            window.__sobraCloud = { enabled: false };
+        }
+    </script>
+
     <!-- ==================== LÓGICA DA APLICAÇÃO ==================== -->
     <script>
         const BASE_STORAGE_KEY = 'sobra_sim_data_v1';
@@ -840,6 +1003,7 @@
         let barChartInstance = null;
         let annualChartInstance = null;
         let currentTipsFilter = 'all';
+        let assistantInitialized = false;
         window._authMode = 'login';
 
         function getCurrentYearMonth() {
@@ -860,6 +1024,47 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function fmt(value) {
+            const num = Number(value) || 0;
+            const cur = (state && state.profile && state.profile.currency) ? state.profile.currency : 'ECV';
+            const formatted = new Intl.NumberFormat('pt-PT', {
+                minimumFractionDigits: num % 1 === 0 ? 0 : 2,
+                maximumFractionDigits: 2
+            }).format(num);
+            if (cur === '€') return `${formatted} €`;
+            if (cur === 'R$') return `R$ ${formatted}`;
+            if (cur === '$') return `$ ${formatted}`;
+            return `${formatted} ${cur}`;
+        }
+
+        function showToast(message, type = 'success') {
+            const box = document.getElementById('toastBox');
+            if (!box) return;
+            box.textContent = message;
+            box.className = `fixed bottom-4 right-4 z-50 max-w-sm text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-lg ${
+                type === 'error' ? 'bg-coral-dark' : 'bg-graphite'
+            }`;
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3200);
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
+            });
+            document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabId;
+                btn.classList.toggle('bg-ocean', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('text-slatex', !active);
+            });
+            if (tabId === 'dashboard') renderDashboard();
+            else if (tabId === 'comparacao') renderComparison();
+            else if (tabId === 'painel' && isAdminUnlocked()) renderIntegrationPanel();
         }
 
         function simpleHash(str) {
@@ -983,48 +1188,12 @@
             try {
                 localStorage.setItem(getStorageKeyForUser(), JSON.stringify(state));
             } catch {}
-        }
-
-        function fmt(val) {
-            const num = Number(val) || 0;
-            const cur = state?.profile?.currency || 'ECV';
-            const formatted = num.toLocaleString('pt-PT', {
-                minimumFractionDigits: Number.isInteger(num) ? 0 : 2,
-                maximumFractionDigits: 2
-            });
-            return cur === 'ECV' ? `${formatted} ECV` : `${cur} ${formatted}`;
-        }
-
-        function showToast(msg, type = 'success') {
-            const box = document.getElementById('toastBox');
-            if (!box) return;
-            box.textContent = msg;
-            box.className = `fixed bottom-4 right-4 z-50 max-w-sm text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-lg ${
-                type === 'error' ? 'bg-coral-dark text-white' : 'bg-graphite text-white'
-            }`;
-            box.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
-        }
-
-        // ==================== NAVEGAÇÃO & MÊS ====================
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-            const panel = document.getElementById(`tab-${tabName}`);
-            if (panel) panel.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                const isActive = btn.dataset.tab === tabName;
-                btn.classList.toggle('bg-ocean', isActive);
-                btn.classList.toggle('text-white', isActive);
-                btn.classList.toggle('text-slatex', !isActive);
-            });
-
-            if (tabName === 'comparacao') renderComparison();
-            if (tabName === 'orcamento') renderBudgetTable();
-            if (tabName === 'painel') {
-                syncAdminAccessUI();
-                if (isAdminUnlocked()) renderIntegrationPanel();
+            // Sincronizar automaticamente com a nuvem (Firebase) se estiver ativo e autenticado
+            if (window.__sobraCloud && window.__sobraCloud.enabled && window.__sobraCloud.uid) {
+                clearTimeout(window._cloudSaveTimer);
+                window._cloudSaveTimer = setTimeout(() => {
+                    window.__sobraCloud.saveUserState(state).catch(() => {});
+                }, 400);
             }
         }
 
@@ -1934,6 +2103,26 @@
                 return;
             }
 
+            // Se a nuvem Firebase estiver configurada, autenticar na nuvem (mesma conta em todos os aparelhos)
+            if (window.__sobraCloud && window.__sobraCloud.enabled) {
+                try {
+                    if (mode === 'register') {
+                        await window.__sobraCloud.register(email, pass);
+                        showToast(`Conta na nuvem criada para ${email}`);
+                    } else {
+                        await window.__sobraCloud.signIn(email, pass);
+                        showToast(`Sessão na nuvem iniciada como ${email}`);
+                    }
+                    closeAuthModal();
+                } catch (err) {
+                    const code = err && err.code ? err.code : '';
+                    if (code === 'auth/email-already-in-use') showErr('Este email já possui conta. Mude para "Entrar".');
+                    else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') showErr('Email ou palavra-passe incorretos.');
+                    else showErr('Não foi possível autenticar na nuvem. Verifique a ligação.');
+                }
+                return;
+            }
+
             const accs = getAccounts();
             const digest = await hashSecretAsync(pass);
 
@@ -1975,6 +2164,9 @@
         }
 
         function signOutAccount() {
+            if (window.__sobraCloud && window.__sobraCloud.enabled && window.__sobraCloud.uid) {
+                window.__sobraCloud.signOut().catch(() => {});
+            }
             setActiveUserEmail('');
             state = loadState();
             syncPreferencesInputs();
@@ -1983,6 +2175,22 @@
             closeAuthModal();
             showToast('Sessão terminada.');
         }
+
+        window.onCloudAuthChange = function(user) {
+            if (user) {
+                const email = (user.email || '').toLowerCase();
+                setActiveUserEmail(email);
+                window.__sobraCloud.listenUserState(user.uid, (cloudState) => {
+                    state = ensureExtendedState(cloudState);
+                    try {
+                        localStorage.setItem(getStorageKeyForUser(), JSON.stringify(state));
+                    } catch {}
+                    syncPreferencesInputs();
+                    syncAll();
+                });
+            }
+            updateAuthModalUI();
+        };
 
         function updateAuthModalUI() {
             const active = getActiveUserEmail();
@@ -2215,6 +2423,120 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        // ==================== ASSISTENTE FINANCEIRO & DA PLATAFORMA ====================
+        function toggleAssistantDrawer() {
+            const drawer = document.getElementById('assistantDrawer');
+            if (!drawer) return;
+            const willOpen = drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !willOpen);
+            if (willOpen && !assistantInitialized) {
+                assistantInitialized = true;
+                const firstName = state?.profile?.name ? ` ${escapeHTML(state.profile.name.trim())}` : '';
+                appendAssistantMessage(
+                    'bot',
+                    `Olá${firstName}! Posso ajudar a analisar os seus números de <strong>${escapeHTML(activeMonth)}</strong> e mostrar como usar cada separador do <strong>Sobra Sim</strong>.`,
+                    [{ label: 'Analisar mês atual', action: "askAssistantQuick('Como está o meu mês?')" }]
+                );
+            }
+            if (willOpen) {
+                setTimeout(() => document.getElementById('assistantInput')?.focus(), 50);
+            }
+        }
+
+        function appendAssistantMessage(sender, htmlText, actions = []) {
+            const box = document.getElementById('assistantMessages');
+            if (!box) return;
+            const isBot = sender === 'bot';
+            const actionsHtml = actions.length
+                ? `<div class="mt-2 flex flex-wrap gap-1.5">${actions.map(a =>
+                    `<button type="button" onclick="${a.action}" class="px-2.5 py-1 rounded-lg bg-ocean-light text-ocean text-[11px] font-bold hover:bg-ocean hover:text-white transition-colors">${escapeHTML(a.label)}</button>`
+                ).join('')}</div>`
+                : '';
+
+            const wrapper = document.createElement('div');
+            wrapper.className = isBot ? 'flex items-start gap-2' : 'flex justify-end';
+            wrapper.innerHTML = isBot
+                ? `<span class="w-6 h-6 rounded-full bg-ocean text-white flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-robot"></i></span>
+                   <div class="bg-surface border border-sand rounded-2xl rounded-tl-sm px-3 py-2 text-graphite max-w-[85%] leading-relaxed">${htmlText}${actionsHtml}</div>`
+                : `<div class="bg-ocean text-white rounded-2xl rounded-tr-sm px-3 py-2 max-w-[85%] leading-relaxed">${escapeHTML(htmlText)}</div>`;
+            box.appendChild(wrapper);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function buildAssistantReply(promptText) {
+            const q = String(promptText || '').toLowerCase();
+            const stats = getMonthStats(activeMonth);
+            const needPct = stats.totalIncome > 0 ? (stats.needs / stats.totalIncome) * 100 : 0;
+            const wantPct = stats.totalIncome > 0 ? (stats.wants / stats.totalIncome) * 100 : 0;
+
+            if (q.includes('mês') || q.includes('mes') || q.includes('resumo') || q.includes('saldo') || q.includes('como estou')) {
+                if (stats.totalIncome <= 0) {
+                    return {
+                        html: `Em <strong>${escapeHTML(activeMonth)}</strong> ainda não definiu um rendimento base. Comece por preencher o <strong>Rendimento Base do Mês</strong> no Dashboard ou registe receitas em <strong>Lançamentos</strong>.`,
+                        actions: [{ label: 'Ir para Lançamentos', action: "switchTab('lancamentos'); toggleAssistantDrawer();" }]
+                    };
+                }
+                const statusMsg = stats.savingsRate >= state.rules.poupanca
+                    ? `Excelente ritmo: a sua taxa de poupança/sobra está em <strong>${stats.savingsRate.toFixed(1)}%</strong> (meta: ${state.rules.poupanca}%).`
+                    : `A sua poupança/sobra está em <strong>${stats.savingsRate.toFixed(1)}%</strong> (meta: ${state.rules.poupanca}%). Rever gastos em Desejos (${fmt(stats.wants)} / ${wantPct.toFixed(0)}%) pode libertar margem.`;
+                return {
+                    html: `Em <strong>${escapeHTML(activeMonth)}</strong>: Rendimento de <strong>${fmt(stats.totalIncome)}</strong>, Necessidades em <strong>${fmt(stats.needs)}</strong> (${needPct.toFixed(0)}%), Desejos em <strong>${fmt(stats.wants)}</strong> (${wantPct.toFixed(0)}%) e Poupança/Sobra de <strong>${fmt(stats.totalSavingsAndLeftover)}</strong>. ${statusMsg}`,
+                    actions: [{ label: 'Ver Orçamento Real', action: "switchTab('orcamento'); toggleAssistantDrawer();" }]
+                };
+            }
+
+            if (q.includes('renda') || q.includes('receita') || q.includes('despesa') || q.includes('lançamento') || q.includes('lancamento') || q.includes('regist')) {
+                return {
+                    html: `Para registar rendas e despesas reais, abra <strong>Lançamentos</strong>, escolha o grupo (<em>Renda / Receita Real</em>, <em>Necessidades</em>, <em>Desejos e Lazer</em> ou <em>Poupança / Reserva</em>), indique valor e data e clique em <strong>Registar Lançamento</strong>.`,
+                    actions: [{ label: 'Abrir Lançamentos', action: "switchTab('lancamentos'); toggleAssistantDrawer();" }]
+                };
+            }
+
+            if (q.includes('reserva') || q.includes('emergência') || q.includes('emergencia') || q.includes('meta')) {
+                const essentialBase = stats.needs > 0 ? stats.needs : stats.totalIncome * (state.rules.necessidades / 100);
+                const rec = essentialBase * state.emergencyFund.months;
+                return {
+                    html: `Em <strong>Reserva & Metas</strong> pode definir os meses de cobertura (atualmente <strong>${state.emergencyFund.months}m</strong>) e o valor guardado (<strong>${fmt(state.emergencyFund.current)}</strong>). Meta calculada: <strong>${fmt(rec)}</strong>.`,
+                    actions: [{ label: 'Abrir Reserva & Metas', action: "switchTab('metas'); toggleAssistantDrawer();" }]
+                };
+            }
+
+            if (q.includes('orçamento') || q.includes('orcamento') || q.includes('compar')) {
+                return {
+                    html: `Use <strong>Orçamento Real</strong> para definir limites por categoria (ou clicar em <em>Preencher pela Regra</em>) e <strong>Comparação</strong> para comparar meses e ver a evolução anual.`,
+                    actions: [
+                        { label: 'Orçamento Real', action: "switchTab('orcamento'); toggleAssistantDrawer();" },
+                        { label: 'Comparação', action: "switchTab('comparacao'); toggleAssistantDrawer();" }
+                    ]
+                };
+            }
+
+            return {
+                html: `Dica prática: registe primeiro as suas <strong>Necessidades</strong> essenciais, defina um teto claro para <strong>Desejos</strong> e reserve logo a sua poupança. Posso também ajudar a navegar pelos separadores da plataforma.`,
+                actions: [
+                    { label: 'Personalizar Regra', action: "switchTab('personalizar'); toggleAssistantDrawer();" },
+                    { label: 'Ver Dicas', action: "switchTab('educacao'); toggleAssistantDrawer();" }
+                ]
+            };
+        }
+
+        function askAssistantQuick(text) {
+            appendAssistantMessage('user', text);
+            const reply = buildAssistantReply(text);
+            appendAssistantMessage('bot', reply.html, reply.actions);
+        }
+
+        function handleAssistantSubmit(e) {
+            e.preventDefault();
+            const inp = document.getElementById('assistantInput');
+            const text = (inp?.value || '').trim();
+            if (!text) return;
+            inp.value = '';
+            appendAssistantMessage('user', text);
+            const reply = buildAssistantReply(text);
+            appendAssistantMessage('bot', reply.html, reply.actions);
         }
 
         // ==================== SINCRONIZAÇÃO & INICIALIZAÇÃO ====================
